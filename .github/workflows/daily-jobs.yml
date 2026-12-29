@@ -72,6 +72,7 @@ jobs:
             echo "send=true" >> "$GITHUB_OUTPUT"
           fi
 
+      
       - name: Run selected region(s)
         working-directory: ./CareerCompass_Daily
         env:
@@ -83,11 +84,12 @@ jobs:
         run: |
           for region in ${{ steps.region.outputs.regions }}; do
             if [ "${{ steps.region.outputs.send }}" = "true" ]; then
-              python -m jobfinder.main --region "$region" --live-sources --send
+              python -m jobfinder.main --region "$region" --send
             else
               python -m jobfinder.main --region "$region" --live-sources
             fi
           done
+
 
       - name: Commit duplicate-prevention state
         if: always() && github.event_name == 'schedule'
