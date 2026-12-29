@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Remote AI Jobs — {{ region_name }}</title></head>
+<body style="font-family:Arial,sans-serif;color:#222;line-height:1.5;max-width:760px;margin:auto">
+<h2>Remote AI job matches — {{ region_name }}</h2>
+<p>Review each employer's original listing before applying. Eligibility is based on available feed text and may require employer confirmation.</p>
+{% if matches %}
+{% for item in matches %}
+<section style="border:1px solid #ddd;border-radius:8px;padding:16px;margin:16px 0">
+<h3>{{ item.job.title }} — {{ item.job.company }}</h3>
+<p><b>Match:</b> {{ item.score }}/100 | <b>India eligibility:</b> {{ item.eligibility }}</p>
+<p><b>Location:</b> {{ item.job.location }} | <b>Work mode:</b> Fully remote</p>
+<p><b>Hiring model:</b> {{ item.job.hiring_model }} | <b>Experience:</b> {{ item.job.experience_required or "Not specified" }}</p>
+<p><b>Salary:</b> {{ item.job.salary or "Not disclosed" }} | <b>Posted:</b> {{ item.job.posted_date }}</p>
+<p><b>Why it fits:</b></p><ul>{% for reason in item.reasons %}<li>{{ reason }}</li>{% endfor %}</ul>
+<p><b>Matched skills:</b> {{ item.matched_skills|join(", ") or "Not identified" }}</p>
+<p><b>Potential gaps in this listing:</b> {{ item.missing_skills|join(", ") or "None identified" }}</p>
+<p><b>Resume tip:</b> {{ item.resume_tip }}</p>
+{% if item.critic_note %}<p><b>Review note:</b> {{ item.critic_note }}</p>{% endif %}
+<p><a href="{{ item.job.apply_url }}">Apply on original listing</a></p><small>Source: {{ item.job.source }}</small>
+</section>
+{% endfor %}
+{% else %}<p>No new qualifying matches were found in this run.</p>{% endif %}
+<hr><small>Feed records: {{ stats.received }} | Retained: {{ stats.kept }} | Scored: {{ stats.scored }} | Sent: {{ stats.sent }}</small>
+</body></html>

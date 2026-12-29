@@ -1,0 +1,71 @@
+name: CareerCompass Daily Job Digests
+
+on:
+  workflow_dispatch:
+    inputs:
+      region:
+        description: Region to search
+        required: true
+        type: choice
+        options: [india, gulf, asia_pacific, europe_uk]
+      send_email:
+        description: Send the digest (otherwise preview only)
+        required: true
+        type: boolean
+        default: false
+  schedule:
+    - cron: "0 5 * * 1-5"   # India 10:30 IST
+    - cron: "30 5 * * 1-5"  # Gulf/APAC 11:00 IST
+    - cron: "30 6 * * 1-5"  # Europe/UK 12:00 IST
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install --upgrade pip && pip install -r requirements.txt
+      - name: Select scheduled region
+        id: region
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "regions=${{ inputs.region }}" >> "$GITHUB_OUTPUT"
+            echo "send=${{ inputs.send_email }}" >> "$GITHUB_OUTPUT"
+          else
+            HOUR=$(date -u +%H%M)
+            case "$HOUR" in
+              0500) echo "regions=india" >> "$GITHUB_OUTPUT" ;;
+              0530) echo "regions=gulf asia_pacific" >> "$GITHUB_OUTPUT" ;;
+              0630) echo "regions=europe_uk" >> "$GITHUB_OUTPUT" ;;
+              *) echo "regions=india" >> "$GITHUB_OUTPUT" ;;
+            esac
+            echo "send=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Run selected region(s)
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          TO_EMAIL: ${{ secrets.TO_EMAIL }}
+          CC_EMAILS: ${{ secrets.CC_EMAILS }}
+        run: |
+          for region in ${{ steps.region.outputs.regions }}; do
+            if [ "${{ steps.region.outputs.send }}" = "true" ]; then
+              python -m jobfinder.main --region "$region" --send
+            else
+              python -m jobfinder.main --region "$region" --live-sources
+            fi
+          done
+      - name: Commit duplicate-prevention state
+        if: always() && github.event_name == 'schedule'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/sent_jobs.json
+          git diff --cached --quiet || (git commit -m "Update sent job state" && git push)

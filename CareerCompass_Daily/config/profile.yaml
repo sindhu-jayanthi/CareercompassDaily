@@ -1,0 +1,74 @@
+# CareerCompass candidate profile. learning_skills/search_keywords broaden discovery;
+# they do not imply production-level proficiency.
+candidate:
+  name: Jayanthi Sindhura
+  base_location: Hyderabad, India
+  experience_min_years: 0
+  experience_max_years: 3
+target_roles:
+- AI Engineer
+- Generative AI Engineer
+- RAG Developer
+- LLM Engineer
+- Agentic AI Engineer
+- Python AI Developer
+- Forward Deployed Engineer
+- AI Solutions Engineer
+- Technical Customer Success (AI)
+- AI Agent Developer
+- Multi-Agent AI Engineer
+- AI Automation Engineer
+- LLM Application Developer
+- Agentic AI Developer
+- AI Workflow Engineer
+skills:
+- Python
+- FastAPI
+- LangChain
+- RAG
+- hybrid retrieval
+- reranking
+- prompt engineering
+- Groq
+- Gemini
+- pgvector
+- PostgreSQL
+- SQLAlchemy
+- Docker
+- GCP Cloud Run
+- React
+- Vite
+- Postman
+- API testing
+- pytest
+- GitHub Actions
+- Agentic AI
+- AI agents
+- multi-agent systems
+- CrewAI
+- LangGraph
+- agent orchestration
+- tool calling
+- function calling
+- MCP
+- Model Context Protocol
+- AI workflow automation
+learning_skills:
+- Agentic AI
+- MCP
+- Model Context Protocol
+- LangGraph
+- advanced multi-agent orchestration
+search_keywords:
+- AI Agent Engineer
+- AI Agent Developer
+- Agentic AI Engineer
+- Multi-Agent Systems
+- CrewAI
+- LangGraph
+- MCP
+- Model Context Protocol
+- AI Automation
+- LLM Agents
+- Tool Calling
+- Function Calling

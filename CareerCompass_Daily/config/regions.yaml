@@ -1,0 +1,32 @@
+india:
+  display_name: India
+  location_terms: [India, South Asia]
+  global_terms: [worldwide, work from anywhere, any country, globally, anywhere in the world]
+  india_eligibility_terms: [open to India, hiring in India, based in India, India-based, applicants in India]
+  include_unclear_eligibility: true
+  reject_explicit_country_restrictions: true
+  max_age_days: 21
+gulf:
+  display_name: Gulf
+  location_terms: [UAE, United Arab Emirates, Saudi Arabia, Qatar, Bahrain, Kuwait, Oman, Gulf]
+  global_terms: [worldwide, work from anywhere, any country, globally]
+  india_eligibility_terms: [open to India, hiring in India, India-based, applicants in India]
+  include_unclear_eligibility: false
+  reject_explicit_country_restrictions: true
+  max_age_days: 21
+asia_pacific:
+  display_name: Asia-Pacific
+  location_terms: [India, South Asia, Singapore, Malaysia, Australia, New Zealand, Asia-Pacific, APAC]
+  global_terms: [worldwide, work from anywhere, any country, globally, anywhere in the world]
+  india_eligibility_terms: [open to India, hiring in India, India-based, applicants in India]
+  include_unclear_eligibility: false
+  reject_explicit_country_restrictions: true
+  max_age_days: 21
+europe_uk:
+  display_name: Europe and UK
+  location_terms: [Europe, European Union, EU, United Kingdom, UK, Germany, France, Netherlands, Ireland, Spain, Portugal, Poland]
+  global_terms: [worldwide, work from anywhere, any country, globally, anywhere in the world]
+  india_eligibility_terms: [open to India, hiring in India, India-based, applicants in India]
+  include_unclear_eligibility: false
+  reject_explicit_country_restrictions: true
+  max_age_days: 21
