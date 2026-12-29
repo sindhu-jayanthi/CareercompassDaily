@@ -30,6 +30,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install dependencies
+        working-directory: ./CareerCompass_Daily
         run: python -m pip install --upgrade pip && pip install -r requirements.txt
       - name: Select scheduled region
         id: region
